@@ -10,6 +10,8 @@ export type SubscriptionStatus =
 export type Plan = "monthly" | "yearly";
 
 export type BillingStatus = {
+  /** Where the plan is billed; "granted" = free access from the admin. */
+  source: "stripe" | "apple" | "granted" | null;
   status: SubscriptionStatus;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;

@@ -65,9 +65,11 @@ export function SubscriptionCard({ billing }: { billing: BillingStatus }) {
   const [isPending, startTransition] = useTransition();
   const [selectedPlan, setSelectedPlan] = useState<Plan>("monthly");
 
-  const canSubscribe = ["none", "incomplete", "canceled", "unpaid"].includes(
-    billing.status,
-  );
+  // An Apple plan is managed in the App Store, never through Stripe.
+  const billedByApple = billing.source === "apple";
+  const canSubscribe =
+    !billedByApple &&
+    ["none", "incomplete", "canceled", "unpaid"].includes(billing.status);
   const options = planOptions(billing.yearlyDiscountPercentOff);
 
   function handleSubscribe() {
@@ -139,6 +141,13 @@ export function SubscriptionCard({ billing }: { billing: BillingStatus }) {
         </p>
       )}
 
+      {billedByApple && (
+        <p className="text-sm text-muted-foreground">
+          Your plan is billed by Apple. To change or cancel it, open Settings on
+          your iPhone, tap your name, then Subscriptions.
+        </p>
+      )}
+
       {canSubscribe && (
         <div className="flex gap-2" role="radiogroup" aria-label="Billing plan">
           {options.map((option) => (
@@ -173,7 +182,7 @@ export function SubscriptionCard({ billing }: { billing: BillingStatus }) {
             {isPending ? "Redirecting..." : "Subscribe"}
           </Button>
         )}
-        {!canSubscribe && (
+        {!canSubscribe && !billedByApple && (
           <Button variant="outline" disabled={isPending} onClick={handleManage}>
             {isPending ? "Redirecting..." : "Manage subscription"}
           </Button>
