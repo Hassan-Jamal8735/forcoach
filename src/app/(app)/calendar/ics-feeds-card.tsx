@@ -72,7 +72,7 @@ export function IcsFeedsCard({
       if (result.error) setError(result.error);
       else
         setNotice(
-          `Synced: ${result.result?.created ?? 0} new, ${result.result?.updated ?? 0} updated.`,
+          `Synced: ${result.result?.created ?? 0} new, ${result.result?.updated ?? 0} updated${result.result?.removed ? `, ${result.result.removed} cancelled removed` : ""}.`,
         );
     });
   }

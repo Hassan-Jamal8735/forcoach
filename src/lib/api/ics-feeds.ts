@@ -13,4 +13,6 @@ export type IcsSyncResult = {
   activity: { id: string; status: string };
   created: number;
   updated: number;
+  /** Classes removed because they were cancelled or deleted at the source. */
+  removed?: number;
 };

@@ -35,7 +35,7 @@ import {
   setGoogleDefaultStudio,
 } from "./actions";
 
-// The background sync runs every 6 hours; if it's been quiet for a full day,
+// The background sync runs every hour; if it's been quiet for a full day,
 // that's a strong signal the connection has gone stale (revoked token, etc.)
 // rather than just an unlucky gap between runs.
 const STALE_AFTER_HOURS = 24;
@@ -117,7 +117,7 @@ export function GoogleCalendarCard({
       if (result.error) setError(result.error);
       else if (result.result) {
         setNotice(
-          `Synced: ${result.result.created} new, ${result.result.updated} updated.`,
+          `Synced: ${result.result.created} new, ${result.result.updated} updated${result.result.removed ? `, ${result.result.removed} cancelled removed` : ""}.`,
         );
       }
     });
@@ -174,7 +174,7 @@ export function GoogleCalendarCard({
               id="calendar-connect-google"
               align="end"
               title="Skip manual entry"
-              message="Connect your Google Calendar once, and new classes sync in automatically (with a manual 'Sync now' anytime, plus a background sync every 6 hours)."
+              message="Connect your Google Calendar once, and new classes sync in automatically (with a manual 'Sync now' anytime, plus a background sync every hour)."
             >
               <Button onClick={handleConnect} disabled={isPending}>
                 <Link2 className="mr-2 size-4" />

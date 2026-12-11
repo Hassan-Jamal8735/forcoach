@@ -69,8 +69,9 @@ const GROUPS: GuideGroup[] = [
             <ul>
               <li>
                 <strong>Google Calendar</strong> — connect once and your classes
-                sync automatically, every 6 hours, plus a manual
-                &ldquo;Sync now&rdquo; whenever you want.
+                sync automatically, every hour, plus a manual
+                &ldquo;Sync now&rdquo; whenever you want. Classes cancelled in
+                your calendar are removed from FORCOACH too.
               </li>
               <li>
                 <strong>ICS feed</strong> — if your studio platform (Mindbody,
